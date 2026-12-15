@@ -7,6 +7,7 @@ import '../data/models/user_model.dart';
 import '../providers/auth_provider.dart';
 import '../providers/order_provider.dart';
 import '../providers/product_provider.dart';
+import 'admin_users_screen.dart';
 import 'dashboard_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
@@ -61,6 +62,23 @@ class _MainShellScreenState extends State<MainShellScreen> {
       context.read<ProductProvider>().loadMyProducts(user),
       context.read<OrderProvider>().loadOrders(user),
     ]);
+  }
+
+  Future<void> _openAdminUsers() async {
+    final auth = context.read<AuthProvider>();
+    if (!auth.isAdmin) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const AdminUsersScreen()),
+    );
+    if (!mounted) return;
+    final user = context.read<AuthProvider>().currentUser;
+    if (user != null) {
+      await Future.wait([
+        context.read<ProductProvider>().loadDashboardCount(user),
+        context.read<OrderProvider>().loadPendingCount(user),
+        auth.loadAdminUsers(),
+      ]);
+    }
   }
 
   Future<void> _openProfile() async {
@@ -205,6 +223,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
           onManageProducts: () => setState(() => _selectedIndex = 2),
           onViewOrders: () => setState(() => _selectedIndex = 3),
           onAddProduct: () => _openProductForm(),
+          onManageUsers: user.isAdmin ? _openAdminUsers : null,
         ),
         MyProductsScreen(
           onAddProduct: () => _openProductForm(),
@@ -238,8 +257,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
     }
 
     final safeIndex = _selectedIndex >= screens.length ? 0 : _selectedIndex;
-    final showAddProductFab =
-        user != null && (safeIndex == 1 || safeIndex == 2);
+    final showAddProductFab = user != null && safeIndex == 2;
 
     return Scaffold(
       appBar: MualNauliAppBar(
@@ -252,6 +270,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onProfileTap: user != null ? _openProfile : null,
       ),
       body: screens[safeIndex],
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: showAddProductFab
           ? FloatingActionButton.extended(
               onPressed: () => _openProductForm(),

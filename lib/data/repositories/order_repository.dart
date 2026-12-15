@@ -41,17 +41,18 @@ class OrderRepository {
     }
   }
 
-  /// Mengambil daftar pesanan yang terkait dengan pengguna (sebagai pembeli maupun penjual).
+  /// Mengambil daftar pesanan (Admin melihat seluruh pesanan, pengguna melihat pesanan terkait).
   Future<List<OrderModel>> getOrdersForUser(UserModel actor) async {
-    final rows = await _client
-        .from('pesanan')
-        .select(
+    var query = _client.from('pesanan').select(
           'id, produk_id, pembeli_id, penjual_id, nama_pembeli, telepon_pembeli, '
           'jumlah, harga_satuan, total, status, dibuat_pada, '
           'produk!pesanan_produk_id_fkey(nama, satuan), '
           'penjual:profiles!pesanan_penjual_id_fkey(nama)',
-        )
-        .or('pembeli_id.eq.${actor.id},penjual_id.eq.${actor.id}')
+        );
+    if (!actor.isAdmin) {
+      query = query.or('pembeli_id.eq.${actor.id},penjual_id.eq.${actor.id}');
+    }
+    final rows = await query
         .order('dibuat_pada', ascending: false)
         .order('id', ascending: false);
 
@@ -60,7 +61,7 @@ class OrderRepository {
         .toList();
   }
 
-  /// Menghitung jumlah pesanan masuk berstatus 'menunggu' untuk produk milik pengguna.
+  /// Menghitung jumlah pesanan masuk berstatus 'menunggu' (atau semua jika Admin).
   /// Memanfaatkan partial index `pesanan_penjual_menunggu_idx`.
   Future<int> countPendingOrders(UserModel? actor) async {
     if (actor == null) {
@@ -68,11 +69,11 @@ class OrderRepository {
         'Silakan masuk terlebih dahulu untuk melihat statistik pesanan.',
       );
     }
-    return _client
-        .from('pesanan')
-        .count(sb.CountOption.exact)
-        .eq('penjual_id', actor.id)
-        .eq('status', 'menunggu');
+    var query = _client.from('pesanan').count(sb.CountOption.exact);
+    if (!actor.isAdmin) {
+      query = query.eq('penjual_id', actor.id);
+    }
+    return query.eq('status', 'menunggu');
   }
 
   /// Mengubah status pesanan secara atomik via RPC `update_order_status_atomic`.

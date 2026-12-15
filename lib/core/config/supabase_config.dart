@@ -1,8 +1,3 @@
-/// Konfigurasi koneksi klien Supabase untuk aplikasi Mual Nauli.
-///
-/// Publishable key (`sb_publishable_...`) aman digunakan pada aplikasi klien
-/// karena seluruh akses data dilindungi oleh Row Level Security (RLS) di Postgres.
-/// Dapat juga di-override saat build via `--dart-define`.
 class SupabaseConfig {
   SupabaseConfig._();
 

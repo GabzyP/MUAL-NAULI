@@ -10,12 +10,14 @@ class DashboardScreen extends StatefulWidget {
   final VoidCallback onManageProducts;
   final VoidCallback onViewOrders;
   final VoidCallback onAddProduct;
+  final VoidCallback? onManageUsers;
 
   const DashboardScreen({
     super.key,
     required this.onManageProducts,
     required this.onViewOrders,
     required this.onAddProduct,
+    this.onManageUsers,
   });
 
   @override
@@ -31,11 +33,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _refresh() async {
     if (!mounted) return;
-    final user = context.read<AuthProvider>().currentUser;
+    final auth = context.read<AuthProvider>();
+    final user = auth.currentUser;
     if (user == null) return;
     await Future.wait([
       context.read<ProductProvider>().loadDashboardCount(user),
       context.read<OrderProvider>().loadPendingCount(user),
+      if (user.isAdmin) auth.loadAdminUsers(),
     ]);
   }
 
@@ -63,23 +67,49 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     final productCount = context.watch<ProductProvider>().totalProductsCount;
     final pendingCount = context.watch<OrderProvider>().pendingOrdersCount;
+    final usersCount = auth.adminUsers.length;
 
     return RefreshIndicator(
       color: AppColors.green,
       onRefresh: _refresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 96),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Dashboard',
-              style: GoogleFonts.bricolageGrotesque(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: AppColors.ink,
-              ),
+            Row(
+              children: [
+                Text(
+                  user.isAdmin ? 'Dashboard Admin' : 'Dashboard',
+                  style: GoogleFonts.bricolageGrotesque(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                  ),
+                ),
+                if (user.isAdmin) ...[
+                  const SizedBox(width: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.flashFill,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'Akses Penuh',
+                      style: GoogleFonts.figtree(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.statusMenungguFg,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
             const SizedBox(height: 8),
             RichText(
@@ -101,7 +131,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 22),
             _StatPanel(
               count: productCount,
-              label: 'Produk saya',
+              label: user.isAdmin ? 'Semua produk' : 'Produk saya',
               buttonLabel: 'Kelola produk',
               onPressed: widget.onManageProducts,
             ),
@@ -112,19 +142,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
               buttonLabel: 'Lihat pesanan',
               onPressed: widget.onViewOrders,
             ),
-            const SizedBox(height: 22),
-            ElevatedButton(
-              onPressed: widget.onAddProduct,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: AppColors.ink,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 13,
-                ),
+            if (user.isAdmin && widget.onManageUsers != null) ...[
+              const SizedBox(height: 16),
+              _StatPanel(
+                count: usersCount,
+                label: 'Akun pengguna terdaftar',
+                buttonLabel: 'Pantau akun pengguna',
+                onPressed: widget.onManageUsers!,
               ),
-              child: const Text('+ Tambah produk'),
-            ),
+            ],
           ],
         ),
       ),

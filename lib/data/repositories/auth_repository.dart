@@ -214,7 +214,7 @@ class AuthRepository {
   Future<UserModel?> findById(String id) async {
     final row = await _client
         .from('profiles')
-        .select('id, nama, telepon, dibuat_pada')
+        .select('id, nama, telepon, role, dibuat_pada')
         .eq('id', id)
         .maybeSingle();
     if (row == null) return null;
@@ -262,7 +262,7 @@ class AuthRepository {
             'telepon': normalizedPhone,
           })
           .eq('id', userId)
-          .select('id, nama, telepon, dibuat_pada')
+          .select('id, nama, telepon, role, dibuat_pada')
           .single();
 
       return UserModel.fromMap(Map<String, dynamic>.from(updatedRow));
@@ -284,6 +284,87 @@ class AuthRepository {
 
   Future<void> logout() async {
     await _client.auth.signOut();
+  }
+
+  /// Admin: mengambil daftar seluruh akun pengguna beserta jumlah produk & pesanan.
+  Future<List<UserModel>> adminListUsers({String query = ''}) async {
+    try {
+      final rows = await _client.rpc(
+        'admin_list_users',
+        params: {'p_query': query.trim()},
+      );
+      return (rows as List)
+          .map((r) => UserModel.fromMap(Map<String, dynamic>.from(r as Map)))
+          .toList();
+    } on sb.PostgrestException catch (e) {
+      throw UnauthorizedException(
+        e.message.isNotEmpty
+            ? e.message
+            : 'Gagal memuat daftar pengguna.',
+      );
+    }
+  }
+
+  /// Admin: memperbarui nama dan nomor WhatsApp pengguna mana pun.
+  Future<UserModel> adminUpdateUserProfile({
+    required String targetUserId,
+    required String nama,
+    required String telepon,
+  }) async {
+    final trimmedName = nama.trim();
+    final normalizedPhone = PhoneUtils.normalize(telepon);
+
+    if (trimmedName.isEmpty || trimmedName.length > 120) {
+      throw const AuthException(
+        'Nama lengkap wajib diisi (maksimal 120 karakter).',
+      );
+    }
+    if (!PhoneUtils.isValid(normalizedPhone)) {
+      throw const AuthException(
+        'Nomor WhatsApp tidak valid (minimal 9 digit angka).',
+      );
+    }
+
+    try {
+      final rows = await _client.rpc(
+        'admin_update_user_profile',
+        params: {
+          'p_target_user_id': targetUserId,
+          'p_nama': trimmedName,
+          'p_telepon': normalizedPhone,
+        },
+      );
+      final list = rows as List;
+      if (list.isEmpty) {
+        throw const AuthException('Akun pengguna tidak ditemukan.');
+      }
+      return UserModel.fromMap(Map<String, dynamic>.from(list.first as Map));
+    } on AuthException {
+      rethrow;
+    } on sb.PostgrestException catch (e) {
+      throw AuthException(
+        e.message.isNotEmpty
+            ? e.message
+            : 'Gagal memperbarui akun pengguna.',
+      );
+    }
+  }
+
+  /// Admin: menghapus akun pengguna beserta seluruh produk dan pesanannya.
+  Future<bool> adminDeleteUserAccount({required String targetUserId}) async {
+    try {
+      final result = await _client.rpc(
+        'admin_delete_user_account',
+        params: {'p_target_user_id': targetUserId},
+      );
+      return result == true;
+    } on sb.PostgrestException catch (e) {
+      throw AuthException(
+        e.message.isNotEmpty
+            ? e.message
+            : 'Gagal menghapus akun pengguna.',
+      );
+    }
   }
 
   static String _buildSyntheticEmail(String normalizedPhone) {

@@ -133,33 +133,13 @@ class _MyProductsScreenState extends State<MyProductsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(
-              spacing: 12,
-              runSpacing: 10,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              alignment: WrapAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Produk saya',
-                  style: GoogleFonts.bricolageGrotesque(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.ink,
-                  ),
-                ),
-                ElevatedButton(
-                  onPressed: widget.onAddProduct,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.ink,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                  ),
-                  child: const Text('+ Tambah produk'),
-                ),
-              ],
+            Text(
+              user.isAdmin ? 'Semua produk' : 'Produk saya',
+              style: GoogleFonts.bricolageGrotesque(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+              ),
             ),
             const SizedBox(height: 20),
             if (productProvider.isLoadingMyProducts)

@@ -7,13 +7,13 @@
 <br />
 
 <p>
-  <img src="https://img.shields.io/badge/Versi-1.0.0%2B1-1E4D3B?style=for-the-badge" alt="Versi 1.0.0+1" />
-  <img src="https://img.shields.io/badge/Flutter-3.x-1E4D3B?style=for-the-badge&amp;logo=flutter&amp;logoColor=E0A526" alt="Flutter 3.x" />
-  <img src="https://img.shields.io/badge/Dart-%5E3.14.3-1E4D3B?style=for-the-badge&amp;logo=dart&amp;logoColor=FFFFFF" alt="Dart ^3.14.3" />
+  <img src="https://img.shields.io/badge/Versi-1.0.0-1E4D3B?style=for-the-badge" alt="Versi 1.0.0" />
+  <img src="https://img.shields.io/badge/Flutter-3.50.3-1E4D3B?style=for-the-badge&amp;logo=flutter&amp;logoColor=E0A526" alt="Flutter 3.x" />
+  <img src="https://img.shields.io/badge/Dart-3.14.3-1E4D3B?style=for-the-badge&amp;logo=dart&amp;logoColor=FFFFFF" alt="Dart ^3.14.3" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL_17-14221B?style=for-the-badge&amp;logo=supabase&amp;logoColor=3ECF8E" alt="Supabase PostgreSQL 17" />
   <img src="https://img.shields.io/badge/State-Provider-14221B?style=for-the-badge&amp;logo=flutter&amp;logoColor=2C6B52" alt="Provider State" />
-  <img src="https://img.shields.io/badge/Platform-Android_APK-2C6B52?style=for-the-badge&amp;logo=android&amp;logoColor=FFFFFF" alt="Android APK" />
-  <img src="https://img.shields.io/badge/Auth-Single_Role-E0A526?style=for-the-badge&amp;logoColor=14221B" alt="Single Role" />
+  <img src="https://img.shields.io/badge/Platform-Android-2C6B52?style=for-the-badge&amp;logo=android&amp;logoColor=FFFFFF" alt="Android APK" />
+  <img src="https://img.shields.io/badge/Auth-Pengguna_%26_Admin-E0A526?style=for-the-badge&amp;logoColor=14221B" alt="Pengguna dan Admin" />
   <img src="https://img.shields.io/badge/Tests-13_Passing-2C6B52?style=for-the-badge&amp;logo=dart&amp;logoColor=FFFFFF" alt="13 Tests Passing" />
 </p>
 
@@ -43,9 +43,9 @@
   Ringkasan Eksekutif &amp; Fakta Implementasi
 </h2>
 
-**Mual Nauli** (`com.mualnauli.mual_nauli`, versi `1.0.0+1`) adalah aplikasi mobile Android berbasis **Flutter (Dart)** dan **Supabase (PostgreSQL 17, Auth, Storage)** untuk marketplace kelompok tani multi-ponsel. Aplikasi ini memfasilitasi pemasaran hasil pertanian—**bibit padi**, **gabah**, dan **beras**—secara langsung antar perangkat, lengkap dengan pemesanan di dalam aplikasi, pengurangan serta pengembalian stok otomatis secara atomik di server PostgreSQL, dan tautan kontak cepat ke WhatsApp (`https://wa.me/...`).
+**Mual Nauli** (`com.mualnauli.mual_nauli`, versi `1.0.0`) adalah aplikasi mobile Android berbasis **Flutter (Dart)** dan **Supabase (PostgreSQL 17, Auth, Storage)** untuk marketplace kelompok tani multi-ponsel. Aplikasi ini memfasilitasi pemasaran hasil pertanian—**bibit padi**, **gabah**, dan **beras**—secara langsung antar perangkat, lengkap dengan pemesanan di dalam aplikasi, pengurangan serta pengembalian stok otomatis secara atomik di server PostgreSQL, dan tautan kontak cepat ke WhatsApp (`https://wa.me/...`).
 
-Seluruh akun memiliki **1 role tunggal** (`pengguna`) sehingga setiap akun terdaftar dapat membeli sekaligus berjualan, dilengkapi halaman **Profil** untuk mengubah nama, nomor WhatsApp, dan keluar dari akun.
+Semua akun pengguna terdaftar (`pengguna`) dapat membeli sekaligus berjualan, dilengkapi halaman **Profil** untuk mengubah nama, nomor WhatsApp, dan keluar dari akun. Selain itu, tersedia akun **Admin** (`fransfelix`) dengan akses penuh ke seluruh produk, pesanan, serta **Dashboard Pemantauan Akun Pengguna** untuk mengedit nama, nomor WhatsApp, maupun menghapus akun pengguna.
 
 <table>
   <thead>
@@ -58,7 +58,7 @@ Seluruh akun memiliki **1 role tunggal** (`pengguna`) sehingga setiap akun terda
   <tbody>
     <tr>
       <td><strong>Identitas &amp; Versi</strong></td>
-      <td><code>com.mualnauli.mual_nauli</code><br /><code>1.0.0+1</code></td>
+      <td><code>com.mualnauli.mual_nauli</code><br /><code>1.0.0</code></td>
       <td>Target Android (<code>android/app/build.gradle.kts</code>) dengan Java/Kotlin 17 serta SDK Dart <code>^3.14.3</code>.</td>
     </tr>
     <tr>
@@ -67,9 +67,9 @@ Seluruh akun memiliki **1 role tunggal** (`pengguna`) sehingga setiap akun terda
       <td>Proyek <code>mualnauli</code> (region Singapore <code>ap-southeast-1</code>), 3 tabel relasional (<code>profiles</code>, <code>produk</code>, <code>pesanan</code>), RLS aktif, dan 10 custom index (FK, composite, partial, GIN).</td>
     </tr>
     <tr>
-      <td><strong>Autentikasi &amp; Kepemilikan</strong></td>
-      <td><code>Supabase Auth (1 Role)</code></td>
-      <td>Daftar/masuk dengan nomor WhatsApp (normalisasi <code>08</code> &rarr; <code>628</code>) atau nama; trigger <code>on_auth_user_created</code> membuat profil otomatis; semua akun dapat membeli &amp; berjualan.</td>
+      <td><strong>Autentikasi &amp; Hak Akses</strong></td>
+      <td><code>Supabase Auth (pengguna &amp; admin)</code></td>
+      <td>Daftar/masuk dengan nomor WhatsApp (normalisasi <code>08</code> &rarr; <code>628</code>) atau nama; seluruh <code>pengguna</code> dapat membeli &amp; berjualan; akun <code>admin</code> (<code>fransfelix</code>) memiliki akses penuh termasuk pemantauan &amp; pengelolaan akun pengguna.</td>
     </tr>
     <tr>
       <td><strong>Media Foto Produk</strong></td>
@@ -136,8 +136,8 @@ Konfigurasi klien dan implementasi akses data berada pada [`lib/core/config/supa
       <p><sub>Banner gradien hijau (<code>#1E4D3B</code> &rarr; <code>#15382B</code>) bergaris diagonal emas, 3 kartu kategori cepat (<em>Bibit padi</em>, <em>Gabah</em>, <em>Beras</em>), tab filter kapsul, pencarian produk/penjual via RPC <code>search_catalog</code>, tata letak responsif (1 kolom HP / 2 kolom layar &ge; 600 px), tombol <em>Pesan</em> &amp; <em>WhatsApp</em>, pull-to-refresh, serta bagian edukasi perbedaan bibit, gabah, dan beras.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <p><strong>2. Dashboard Pengguna &amp; Profil Akun</strong><br /><code>lib/screens/dashboard_screen.dart</code> &middot; <code>profile_screen.dart</code></p>
-      <p><sub>Ringkasan statistik <em>Produk saya</em> dan <em>Pesanan menunggu</em> milik pengguna, tombol aksi <code>+ Tambah produk</code>, serta halaman <strong>Profil</strong> (diakses dari tombol <code>Profil</code> di AppBar) untuk memperbarui nama, nomor WhatsApp, dan tombol <strong>Keluar</strong>.</sub></p>
+      <p><strong>2. Dashboard, Pemantauan Akun &amp; Profil</strong><br /><code>dashboard_screen.dart</code> &middot; <code>admin_users_screen.dart</code> &middot; <code>profile_screen.dart</code></p>
+      <p><sub>Ringkasan statistik produk dan pesanan menunggu, tombol <code>+ Tambah produk</code>, halaman <strong>Profil</strong> untuk ubah nama, nomor WhatsApp &amp; tombol <strong>Keluar</strong>, serta <strong>Dashboard Pemantauan Akun Pengguna</strong> khusus admin untuk mengedit nama/WhatsApp dan menghapus akun pengguna.</sub></p>
     </td>
   </tr>
   <tr>
@@ -217,18 +217,19 @@ Konfigurasi klien dan implementasi akses data berada pada [`lib/core/config/supa
 </table>
 
 <details open>
-<summary><strong>Matriks Hak Akses (RLS + 1 Role Tunggal) &amp; Rumus Transaksi Stok</strong></summary>
+<summary><strong>Matriks Hak Akses (RLS + Pengguna &amp; Admin) &amp; Rumus Transaksi Stok</strong></summary>
 
-| Aksi / Fitur | Tamu (`anon`) | Pengguna Terdaftar (`authenticated`) |
-| :--- | :---: | :---: |
-| Lihat Beranda, Cari &amp; Filter Produk | Ya | Ya |
-| Hubungi Penjual via WhatsApp (`wa.me`) | Ya | Ya |
-| Buat Pesanan (`stok > 0`) | Arahkan ke Masuk | Ya (via `create_order_atomic`) |
-| Lihat Riwayat Pesanan | Tidak | Ya (Pesanan Dibeli &amp; Pesanan Masuk) |
-| Lihat Dashboard Statistik | Tidak | Ya (Produk &amp; Pesanan Masuk Milik Sendiri) |
-| Tambah, Ubah &amp; Hapus Produk | Tidak | Ya (Produk Milik Sendiri — RLS) |
-| Ubah Status Pesanan &amp; Pulihkan Stok | Tidak | Ya (via `update_order_status_atomic`, Penjual Saja) |
-| Ubah Profil (Nama &amp; WhatsApp) &amp; Keluar | Tidak | Ya (Halaman Profil) |
+| Aksi / Fitur | Tamu (`anon`) | Pengguna (`pengguna`) | Admin (`fransfelix`) |
+| :--- | :---: | :---: | :---: |
+| Lihat Beranda, Cari &amp; Filter Produk | Ya | Ya | Ya |
+| Hubungi Penjual via WhatsApp (`wa.me`) | Ya | Ya | Ya |
+| Buat Pesanan (`stok > 0`) | Arahkan ke Masuk | Ya (via `create_order_atomic`) | Ya |
+| Lihat Riwayat Pesanan | Tidak | Ya (Pesanan Dibeli &amp; Masuk) | Ya (Semua Pesanan) |
+| Lihat Dashboard Statistik | Tidak | Ya (Milik Sendiri) | Ya (Semua Data + Jumlah Akun) |
+| Tambah, Ubah &amp; Hapus Produk | Tidak | Ya (Produk Milik Sendiri) | Ya (Semua Produk — RLS) |
+| Ubah Status Pesanan &amp; Pulihkan Stok | Tidak | Ya (Penjual Terkait) | Ya (Semua Pesanan) |
+| Ubah Profil (Nama &amp; WhatsApp) &amp; Keluar | Tidak | Ya (Halaman Profil) | Ya (Halaman Profil) |
+| Pantau, Edit &amp; Hapus Akun Pengguna | Tidak | Tidak | Ya (`admin_users_screen.dart`) |
 
 ```text
 Saat Pesan      : total = jumlah × harga_satuan  |  produk.stok = produk.stok - jumlah  (syarat: jumlah >= 1 dan stok >= jumlah)
@@ -310,8 +311,8 @@ mual_nauli/
 │   ├── providers/                        # auth_provider, product_provider, order_provider
 │   └── screens/                          # main_shell_screen, home_screen, login_screen,
 │                                         # register_screen, profile_screen, dashboard_screen,
-│                                         # my_products_screen, product_form_screen,
-│                                         # order_create_screen, orders_screen
+│                                         # admin_users_screen, my_products_screen,
+│                                         # product_form_screen, order_create_screen, orders_screen
 │
 ├── test/
 │   ├── utils_test.dart                   # 9 unit test (Phone, Currency, Category, Password, Image)
@@ -366,6 +367,7 @@ flutter test
   Referensi Berkas &amp; Kredit
 </h2>
 
+- **Repositori GitHub (Rilis Awal `v1.0.0`):** [GabzyP/MUALNAULI](https://github.com/GabzyP/MUALNAULI)
 - **Konfigurasi Paket &amp; Versi:** [`pubspec.yaml`](pubspec.yaml)
 - **Konfigurasi Supabase Klien:** [`lib/core/config/supabase_config.dart`](lib/core/config/supabase_config.dart)
 - **Konfigurasi Build Android:** [`android/app/build.gradle.kts`](android/app/build.gradle.kts) &amp; [`android/app/src/main/AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml)

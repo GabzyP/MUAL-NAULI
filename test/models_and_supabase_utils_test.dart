@@ -19,7 +19,21 @@ void main() {
       expect(user.firstName, 'Budi');
       expect(user.initial, 'B');
       expect(user.role, 'pengguna');
+      expect(user.isAdmin, isFalse);
       expect(user.dibuatPada, isNotEmpty);
+
+      final admin = UserModel.fromMap({
+        'id': '0d6b1bff-9cb8-4977-b465-43904e90095c',
+        'nama': 'fransfelix',
+        'telepon': '6280000000000',
+        'role': 'admin',
+        'jumlah_produk': 3,
+        'jumlah_pesanan': 5,
+        'dibuat_pada': '2026-12-15T10:30:00Z',
+      });
+      expect(admin.isAdmin, isTrue);
+      expect(admin.jumlahProduk, 3);
+      expect(admin.jumlahPesanan, 5);
     });
 
     test('ProductModel parses both RPC flat rows and PostgREST embedded profiles', () {

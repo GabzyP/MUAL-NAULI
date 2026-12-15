@@ -4,6 +4,8 @@ class UserModel {
   final String telepon;
   final String role;
   final String dibuatPada;
+  final int jumlahProduk;
+  final int jumlahPesanan;
 
   const UserModel({
     required this.id,
@@ -11,7 +13,11 @@ class UserModel {
     required this.telepon,
     this.role = 'pengguna',
     required this.dibuatPada,
+    this.jumlahProduk = 0,
+    this.jumlahPesanan = 0,
   });
+
+  bool get isAdmin => role == 'admin';
 
   String get firstName {
     final trimmed = nama.trim();
@@ -31,6 +37,8 @@ class UserModel {
     String? telepon,
     String? role,
     String? dibuatPada,
+    int? jumlahProduk,
+    int? jumlahPesanan,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -38,6 +46,8 @@ class UserModel {
       telepon: telepon ?? this.telepon,
       role: role ?? this.role,
       dibuatPada: dibuatPada ?? this.dibuatPada,
+      jumlahProduk: jumlahProduk ?? this.jumlahProduk,
+      jumlahPesanan: jumlahPesanan ?? this.jumlahPesanan,
     );
   }
 
@@ -48,7 +58,14 @@ class UserModel {
       telepon: (map['telepon'] as String?) ?? '',
       role: (map['role'] as String?) ?? 'pengguna',
       dibuatPada: _formatTimestamp(map['dibuat_pada']),
+      jumlahProduk: _toInt(map['jumlah_produk']),
+      jumlahPesanan: _toInt(map['jumlah_pesanan']),
     );
+  }
+
+  static int _toInt(Object? value) {
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
   static String _formatTimestamp(Object? value) {

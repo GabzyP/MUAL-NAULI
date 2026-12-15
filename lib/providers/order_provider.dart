@@ -30,7 +30,11 @@ class OrderProvider extends ChangeNotifier {
     try {
       _orders = await _orderRepository.getOrdersForUser(actor);
       _pendingOrdersCount = _orders
-          .where((o) => o.penjualId == actor.id && o.status == 'menunggu')
+          .where(
+            (o) =>
+                (actor.isAdmin || o.penjualId == actor.id) &&
+                o.status == 'menunggu',
+          )
           .length;
     } catch (_) {
       // Pertahankan data terakhir jika koneksi terputus sementara

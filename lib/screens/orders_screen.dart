@@ -34,7 +34,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   Future<void> _updateStatus(OrderModel order) async {
     final user = context.read<AuthProvider>().currentUser;
-    if (user == null || order.penjualId != user.id) return;
+    if (user == null || (!user.isAdmin && order.penjualId != user.id)) return;
 
     final nextStatus = _selectedStatuses[order.id] ?? _defaultActionStatus(order);
     try {
@@ -147,7 +147,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   final order = orders[index];
                   final isCurrentBuyer = order.pembeliId == user.id;
                   final isCurrentSeller = order.penjualId == user.id;
-                  final canSellerMutate = isCurrentSeller && !order.isFinal;
+                  final canSellerMutate =
+                      (isCurrentSeller || user.isAdmin) && !order.isFinal;
                   final dropdownValue =
                       _selectedStatuses[order.id] ?? _defaultActionStatus(order);
 

@@ -40,16 +40,17 @@ class ProductRepository {
         .toList();
   }
 
-  /// Mengambil daftar produk milik pengguna yang sedang masuk.
+  /// Mengambil daftar produk milik pengguna (atau semua produk jika Admin).
   Future<List<ProductModel>> getUserProducts(UserModel? actor) async {
     final user = _requireAuthenticatedUser(actor);
-    final rows = await _client
-        .from('produk')
-        .select(
+    var query = _client.from('produk').select(
           'id, pengguna_id, nama, kategori, satuan, harga, stok, deskripsi, foto, dibuat_pada, '
           'profiles!produk_pengguna_id_fkey(nama, telepon)',
-        )
-        .eq('pengguna_id', user.id)
+        );
+    if (!user.isAdmin) {
+      query = query.eq('pengguna_id', user.id);
+    }
+    final rows = await query
         .order('dibuat_pada', ascending: false)
         .order('id', ascending: false);
 
@@ -72,13 +73,14 @@ class ProductRepository {
     return ProductModel.fromMap(Map<String, dynamic>.from(row));
   }
 
-  /// Menghitung total produk milik pengguna untuk Dashboard.
+  /// Menghitung total produk milik pengguna (atau semua produk jika Admin) untuk Dashboard.
   Future<int> countUserProducts(UserModel? actor) async {
     final user = _requireAuthenticatedUser(actor);
-    return _client
-        .from('produk')
-        .count(sb.CountOption.exact)
-        .eq('pengguna_id', user.id);
+    final query = _client.from('produk').count(sb.CountOption.exact);
+    if (user.isAdmin) {
+      return query;
+    }
+    return query.eq('pengguna_id', user.id);
   }
 
   Future<int> createProduct({
@@ -167,7 +169,7 @@ class ProductRepository {
       throw const ValidationException('Produk tidak ditemukan.');
     }
 
-    if (existing['pengguna_id'].toString() != user.id) {
+    if (!user.isAdmin && existing['pengguna_id'].toString() != user.id) {
       throw const UnauthorizedException(
         'Akses ditolak. Anda hanya dapat mengubah produk milik Anda sendiri.',
       );
@@ -191,11 +193,11 @@ class ProductRepository {
     }
 
     try {
-      await _client
-          .from('produk')
-          .update(values)
-          .eq('id', productId)
-          .eq('pengguna_id', user.id);
+      var updateQuery = _client.from('produk').update(values).eq('id', productId);
+      if (!user.isAdmin) {
+        updateQuery = updateQuery.eq('pengguna_id', user.id);
+      }
+      await updateQuery;
 
       if (newFotoPath != null &&
           newFotoPath.trim().isNotEmpty &&
@@ -222,18 +224,18 @@ class ProductRepository {
     if (existing == null) {
       throw const ValidationException('Produk tidak ditemukan.');
     }
-    if (existing['pengguna_id'].toString() != user.id) {
+    if (!user.isAdmin && existing['pengguna_id'].toString() != user.id) {
       throw const UnauthorizedException(
         'Akses ditolak. Anda hanya dapat menghapus produk milik Anda sendiri.',
       );
     }
 
     final oldFoto = existing['foto'] as String?;
-    await _client
-        .from('produk')
-        .delete()
-        .eq('id', productId)
-        .eq('pengguna_id', user.id);
+    var deleteQuery = _client.from('produk').delete().eq('id', productId);
+    if (!user.isAdmin) {
+      deleteQuery = deleteQuery.eq('pengguna_id', user.id);
+    }
+    await deleteQuery;
 
     await ImageStorageUtils.deleteImageIfExists(oldFoto, client: _client);
   }

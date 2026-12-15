@@ -196,19 +196,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         child: const Text('Daftar untuk berjualan'),
-                      )
-                    else
-                      OutlinedButton(
-                        onPressed: widget.onGoToAddProduct,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: const BorderSide(color: Colors.white, width: 1.8),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 12,
-                          ),
-                        ),
-                        child: const Text('+ Tambah produk'),
                       ),
                   ],
                 ),
