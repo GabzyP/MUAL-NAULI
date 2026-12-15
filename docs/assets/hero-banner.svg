@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" role="img" aria-label="Mual Nauli — Marketplace Kelompok Tani Offline-First">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4D3B" />
+      <stop offset="100%" stop-color="#15382B" />
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0A526" />
+      <stop offset="100%" stop-color="#F2C24F" />
+    </linearGradient>
+    <pattern id="diagLines" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <line x1="0" y1="28" x2="56" y2="28" stroke="#E0A526" stroke-opacity="0.12" stroke-width="3" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="300" rx="16" fill="url(#diagLines)" />
+  <rect x="0" y="0" width="10" height="300" rx="4" fill="url(#goldBar)" />
+
+  <!-- Subtle Right Emblem Cards -->
+  <g transform="translate(835, 52)">
+    <rect x="0" y="0" width="310" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.22" />
+    <rect x="0" y="0" width="6" height="56" rx="3" fill="#E0A526" />
+    <text x="20" y="25" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Bibit Padi</text>
+    <text x="20" y="44" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#CFE0D5">Benih unggul siap tanam</text>
+
+    <rect x="0" y="70" width="310" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.22" />
+    <rect x="0" y="70" width="6" height="56" rx="3" fill="#E0A526" />
+    <text x="20" y="95" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Gabah</text>
+    <text x="20" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#CFE0D5">Hasil panen segar dari sawah</text>
+
+    <rect x="0" y="140" width="310" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.22" />
+    <rect x="0" y="140" width="6" height="56" rx="3" fill="#E0A526" />
+    <text x="20" y="165" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Beras</text>
+    <text x="20" y="184" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#CFE0D5">Beras bersih siap konsumsi</text>
+  </g>
+
+  <!-- Main Title & Subtitle -->
+  <g transform="translate(56, 66)">
+    <rect x="0" y="0" width="236" height="28" rx="14" fill="#E0A526" fill-opacity="0.18" stroke="#E0A526" stroke-opacity="0.55" />
+    <text x="16" y="19" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" fill="#F2C24F">FLUTTER ANDROID · SUPABASE CLOUD</text>
+
+    <text x="0" y="88" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="800" fill="#FFFFFF">Mual Nauli</text>
+    <text x="0" y="124" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#E5EED9">Marketplace Kelompok Tani — Bibit Padi, Gabah &amp; Beras</text>
+    <text x="0" y="156" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#CFE0D5">Supabase PostgreSQL &amp; Storage · RPC Stok Atomik · 1 Role Tunggal + Profil · WhatsApp</text>
+
+    <rect x="0" y="178" width="126" height="4" rx="2" fill="url(#goldBar)" />
+  </g>
+</svg>

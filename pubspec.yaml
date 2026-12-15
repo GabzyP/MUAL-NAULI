@@ -1,0 +1,29 @@
+name: mual_nauli
+description: "Mual Nauli - Marketplace Kelompok Tani Berbasis Flutter & Supabase (Bibit Padi, Gabah, dan Beras)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.18.5
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  google_fonts: ^6.2.1
+  image_picker: ^1.1.2
+  url_launcher: ^6.3.1
+  crypto: ^3.0.6
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
