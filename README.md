@@ -7,7 +7,7 @@
 <br />
 
 <p>
-  <img src="https://img.shields.io/badge/Versi-1.0.0-1E4D3B?style=for-the-badge" alt="Versi 1.0.0" />
+  <img src="https://img.shields.io/badge/Versi-1.0.1-1E4D3B?style=for-the-badge" alt="Versi 1.0.1" />
   <img src="https://img.shields.io/badge/Flutter-3.50.3-1E4D3B?style=for-the-badge&amp;logo=flutter&amp;logoColor=E0A526" alt="Flutter 3.x" />
   <img src="https://img.shields.io/badge/Dart-3.14.3-1E4D3B?style=for-the-badge&amp;logo=dart&amp;logoColor=FFFFFF" alt="Dart ^3.14.3" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL_17-14221B?style=for-the-badge&amp;logo=supabase&amp;logoColor=3ECF8E" alt="Supabase PostgreSQL 17" />
@@ -43,7 +43,7 @@
   Ringkasan Eksekutif &amp; Fakta Implementasi
 </h2>
 
-**Mual Nauli** (`com.mualnauli.mual_nauli`, versi `1.0.0`) adalah aplikasi mobile Android berbasis **Flutter (Dart)** dan **Supabase (PostgreSQL 17, Auth, Storage)** untuk marketplace kelompok tani multi-ponsel. Aplikasi ini memfasilitasi pemasaran hasil pertanian—**bibit padi**, **gabah**, dan **beras**—secara langsung antar perangkat, lengkap dengan pemesanan di dalam aplikasi, pengurangan serta pengembalian stok otomatis secara atomik di server PostgreSQL, dan tautan kontak cepat ke WhatsApp (`https://wa.me/...`).
+**Mual Nauli** (`com.mualnauli.mual_nauli`, versi `1.0.1`) adalah aplikasi mobile Android berbasis **Flutter (Dart)** dan **Supabase (PostgreSQL 17, Auth, Storage)** untuk marketplace kelompok tani multi-ponsel. Aplikasi ini memfasilitasi pemasaran hasil pertanian—**bibit padi**, **gabah**, dan **beras**—secara langsung antar perangkat, lengkap dengan pemesanan di dalam aplikasi, pengurangan serta pengembalian stok otomatis secara atomik di server PostgreSQL, dan tautan kontak cepat ke WhatsApp (`https://wa.me/...`).
 
 Semua akun pengguna terdaftar (`pengguna`) dapat membeli sekaligus berjualan, dilengkapi halaman **Profil** untuk mengubah nama, nomor WhatsApp, dan keluar dari akun. Selain itu, tersedia akun **Admin** (`fransfelix`) dengan akses penuh ke seluruh produk, pesanan, serta **Dashboard Pemantauan Akun Pengguna** untuk mengedit nama, nomor WhatsApp, maupun menghapus akun pengguna.
 
@@ -58,7 +58,7 @@ Semua akun pengguna terdaftar (`pengguna`) dapat membeli sekaligus berjualan, di
   <tbody>
     <tr>
       <td><strong>Identitas &amp; Versi</strong></td>
-      <td><code>com.mualnauli.mual_nauli</code><br /><code>1.0.0</code></td>
+      <td><code>com.mualnauli.mual_nauli</code><br /><code>1.0.1</code></td>
       <td>Target Android (<code>android/app/build.gradle.kts</code>) dengan Java/Kotlin 17 serta SDK Dart <code>^3.14.3</code>.</td>
     </tr>
     <tr>
@@ -367,7 +367,7 @@ flutter test
   Referensi Berkas &amp; Kredit
 </h2>
 
-- **Repositori GitHub (Rilis Awal `v1.0.0`):** [GabzyP/MUALNAULI](https://github.com/GabzyP/MUALNAULI)
+- **Repositori GitHub (`v1.0.1`):** [GabzyP/MUALNAULI](https://github.com/GabzyP/MUALNAULI)
 - **Konfigurasi Paket &amp; Versi:** [`pubspec.yaml`](pubspec.yaml)
 - **Konfigurasi Supabase Klien:** [`lib/core/config/supabase_config.dart`](lib/core/config/supabase_config.dart)
 - **Konfigurasi Build Android:** [`android/app/build.gradle.kts`](android/app/build.gradle.kts) &amp; [`android/app/src/main/AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml)
